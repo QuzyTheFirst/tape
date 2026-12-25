@@ -1,0 +1,9 @@
+{
+  "name": "date-tapes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "tapes": "node tools/build-tapes.mjs"
+  }
+}
