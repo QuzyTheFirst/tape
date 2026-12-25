@@ -208,8 +208,8 @@ function ideas() {
       type: 'button',
       onclick: () => { draft = { idea }; calendar(); },
     }, h('span', { className: 'num' }, `${TEXT.trace} ${i + 1}`),
-    h('span', { className: 'text' }, idea.task),
-    h('span', { className: 'what' }, idea.what, idea.arranged && h('span', { className: 'mark' }, ' *')))))),
+    h('span', { className: 'place' }, idea.what, idea.arranged && h('span', { className: 'mark' }, ' *')),
+    h('span', { className: 'text' }, idea.task))))),
     progress(),
     button(TEXT.haveCode, () => enterCode(ideas), 'link'),
   ], { list: true });
@@ -292,8 +292,12 @@ function times() {
 }
 const dayText = (o) => dayName.format(L.fromISO(o.date));
 function summary(place, options) {
-  return h('dl', {}, h('div', {}, h('dt', {}, TEXT.idea), h('dd', { className: 'task' }, place?.task ?? ''), h('dd', { className: 'dim' }, place?.what ?? '')),
-    h('div', {}, h('dt', {}, TEXT.options), options.map((o) => h('dd', {}, `${shortDay.format(L.fromISO(o.date))}, `, h('span', { className: 'hours' }, `${o.from} - ${o.to}`)))));
+  return [
+    h('p', { className: 'place' }, place?.what ?? ''), h('p', {}, place?.task ?? ''), h('hr'),
+    h('p', { className: 'dim' }, TEXT.options),
+    h('div', { className: 'options' }, options.map((o) => h('div', {},
+      h('span', {}, shortDay.format(L.fromISO(o.date))), h('span', { className: 'hours' }, `${o.from} - ${o.to}`)))),
+  ];
 }
 function confirm() {
   const { idea } = draft;

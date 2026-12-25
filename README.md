@@ -8,4 +8,4 @@ A small static site. Open it through a web server (GitHub Pages, or `npx serve` 
 - Rebuild the tapes: `npm run tapes`
 - Tests: `npm test`
 
-Font: DotGothic16, SIL Open Font License (`fonts/OFL.txt`).
+Fonts: DotGothic16 and IBM Plex Mono, both SIL Open Font License (see `fonts/`).
